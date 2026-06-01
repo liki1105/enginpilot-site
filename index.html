@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQN7MT7YDB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-MQN7MT7YDB');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENGINPILOT OS — Physics-Governed Industrial Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #131313;
+      --border: #222222;
+      --pass: #F26B38;
+      --fail: #E5544B;
+      --mono: 'IBM Plex Mono', monospace;
+      --display: 'Space Grotesk', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+    html, body { background: var(--bg); color: white; font-family: var(--body); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: var(--display); }
+    .font-mono { font-family: var(--mono); }
+
+    /* ---- V1 signature texture ---- */
+    .scanlines::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,0.10) 50%);
+      background-size: 100% 4px; pointer-events: none; z-index: 50;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(40,40,40,0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40,40,40,0.16) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* eyebrow label — plain, no buzzword chips */
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--pass); }
+
+    /* status dot */
+    .pulse-dot { animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(242,107,56,0.4); } 50% { opacity: 0.6; box-shadow: 0 0 0 5px rgba(242,107,56,0); } }
+    .blink { animation: blink 1.6s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* minimal top bar */
+    #topbar { transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease; border-bottom: 1px solid transparent; }
+    #topbar.scrolled { background: rgba(5,5,5,0.85); backdrop-filter: blur(8px); border-bottom-color: var(--border); }
+
+    /* CTA buttons */
+    .btn-alpha { border: 1px solid var(--pass); color: var(--pass); transition: all 0.2s ease; position: relative; overflow: hidden; }
+    .btn-alpha::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(242,107,56,0.15), transparent); transition: left 0.4s ease; }
+    .btn-alpha:hover::before { left: 100%; }
+    .btn-alpha:hover { background: rgba(242,107,56,0.06); box-shadow: 0 0 16px rgba(242,107,56,0.25); }
+
+    .btn-solid { background: var(--pass); color: #050505; border: 1px solid var(--pass); transition: all 0.2s ease; }
+    .btn-solid:hover { background: #FF7A45; box-shadow: 0 0 24px -4px rgba(242,107,56,0.6); transform: translateY(-1px); }
+    .btn-solid .arrow { display: inline-block; transition: transform 0.2s ease; }
+    .btn-solid:hover .arrow { transform: translateX(4px); }
+
+    /* ===== HERO ===== */
+    .hero-statement { line-height: 1.1; letter-spacing: -0.025em; }
+    .hero-muted { color: rgba(255,255,255,0.40); }
+    .hero-strike { text-decoration: line-through; text-decoration-color: rgba(242,107,56,0.55); text-decoration-thickness: 2px; }
+    .hero-accent { color: var(--pass); position: relative; white-space: nowrap; }
+    .hero-accent::after { content:''; position:absolute; left:2%; right:2%; bottom:-0.14em; height:3px; border-radius:2px; background: linear-gradient(90deg, transparent, var(--pass), transparent); box-shadow:0 0 16px rgba(242,107,56,0.7); transform: scaleX(0); transform-origin:center; animation: heroUnderline 0.9s cubic-bezier(.2,.7,.2,1) 0.7s forwards; }
+    @keyframes heroUnderline { to { transform: scaleX(1); } }
+
+    .hero-eyebrow { animation: heroFade 0.8s ease 0.05s both; }
+    .hero-l1 { animation: heroFade 0.9s ease 0.22s both; }
+    .hero-l2 { animation: heroFade 0.9s ease 0.42s both; }
+    .hero-l3 { animation: heroFade 0.9s ease 0.60s both; }
+    .hero-l4 { animation: heroFade 0.9s ease 0.76s both; }
+    .scroll-fade { animation: heroFade 1s ease 0.9s both; }
+    @keyframes heroFade { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(72,72,72,0.20) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(72,72,72,0.20) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 40% 48%, #000 18%, transparent 84%);
+      mask-image: radial-gradient(ellipse 90% 85% at 40% 48%, #000 18%, transparent 84%);
+    }
+    .hero-glow { background: radial-gradient(ellipse 55% 55% at 58% 46%, rgba(242,107,56,0.15), transparent 70%); animation: heroGlow 7s ease-in-out infinite; }
+    @keyframes heroGlow { 0%,100% { opacity: .72; } 50% { opacity: 1; } }
+    .hero-vignette { background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 46%, rgba(5,5,5,0.55) 100%); }
+
+    .hero-rings { opacity: .55; }
+    .hero-rings svg { width: min(92vh, 820px); height: min(92vh, 820px); max-width: none; }
+    .ring-spin { transform-box: fill-box; transform-origin: center; animation: ringSpin 64s linear infinite; }
+    .ring-spin-rev { transform-box: fill-box; transform-origin: center; animation: ringSpin 96s linear infinite reverse; }
+    @keyframes ringSpin { to { transform: rotate(360deg); } }
+
+    .scroll-cue { animation: cue 2s ease-in-out infinite; }
+    @keyframes cue { 0%,100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(6px); opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-spin, .ring-spin-rev, .hero-glow, .scroll-cue { animation: none; }
+      .hero-accent::after { animation: none; transform: scaleX(1); }
+    }
+
+    /* reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .accent-bar { width: 40px; height: 3px; background: var(--pass); border-radius: 2px; transition: width 0.25s ease; }
+    .panel:hover .accent-bar { width: 60px; }
+
+    .social-icon { color: #888; transition: color 0.2s ease, transform 0.2s ease; }
+    .social-icon:hover { color: var(--pass); transform: translateY(-2px); }
+
+    .brand-logo { display:inline-block; }
+
+    /* ---- FORM ---- */
+    .field-group { transition: transform 0.2s ease; }
+    .field-label {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #B5B5B5; margin-bottom: 9px;
+      transition: color 0.2s ease;
+    }
+    .field-group:focus-within .field-label { color: var(--pass); }
+    .field-label .req { color: var(--pass); font-size: 11px; line-height: 1; }
+    .field-input {
+      width: 100%; background: #0A0A0A; border: 1px solid var(--border);
+      color: #FFFFFF; font-family: var(--body); font-size: 14px;
+      padding: 13px 14px; border-radius: 3px; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .field-input::placeholder { color: #555555; }
+    .field-input:hover { border-color: #3A3A3A; }
+    .field-input:focus {
+      border-color: var(--pass); background: #0C0908;
+      box-shadow: 0 0 0 1px rgba(242,107,56,0.35), 0 0 18px -6px rgba(242,107,56,0.5);
+    }
+    select.field-input {
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      cursor: pointer; padding-right: 40px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F26B38' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    select.field-input:invalid { color: #555555; }
+    select.field-input option { background: #0A0A0A; color: #FFFFFF; }
+    .submit-btn {
+      width: 100%; background: var(--pass); color: #050505;
+      border: 1px solid var(--pass); font-family: var(--mono); font-size: 12px;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 15px; border-radius: 3px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .submit-btn .arrow { display:inline-block; transition: transform 0.2s ease; }
+    .submit-btn:hover { background: #FF7A45; box-shadow: 0 0 22px -4px rgba(242,107,56,0.6); transform: translateY(-1px); }
+    .submit-btn:hover .arrow { transform: translateX(4px); }
+    .form-success { border: 1px solid var(--pass); background: rgba(242,107,56,0.06); border-radius: 4px; padding: 28px; }
+  </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="antialiased">
+
+  <!-- signature scanline texture -->
+  <div class="fixed inset-0 scanlines z-50 pointer-events-none"></div>
+
+  <!-- ===== MINIMAL TOP BAR ===== -->
+  <header id="topbar" class="fixed top-0 left-0 right-0 z-[51]">
+    <div class="max-w-[1100px] mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center" aria-label="ENGINPILOT home"><span class="brand-logo"></span></a>
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:flex items-center gap-2">
+          <span class="w-1.5 h-1.5 bg-[#F26B38] pulse-dot rounded-full"></span>
+          <span class="font-mono text-[10px] text-[#A0A0A0] tracking-widest uppercase">Alpha · Open</span>
+        </span>
+        <a href="#request" data-scroll class="btn-alpha font-mono text-[11px] tracking-widest uppercase px-4 py-2 rounded-sm">Request Access</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO — the only thing on first view ===== -->
+  <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- layered background -->
+    <div class="hero-grid absolute inset-0 z-0"></div>
+    <div class="hero-rings absolute top-1/2 right-0 -translate-y-1/2 translate-x-[28%] z-0 hidden md:block pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 600 600" fill="none">
+        <circle cx="300" cy="300" r="110" stroke="rgba(242,107,56,0.10)" stroke-width="1"/>
+        <circle cx="300" cy="300" r="182" stroke="rgba(242,107,56,0.08)" stroke-width="1"/>
+        <circle cx="300" cy="300" r="254" stroke="rgba(242,107,56,0.055)" stroke-width="1"/>
+        <g class="ring-spin">
+          <circle cx="300" cy="300" r="182" stroke="rgba(242,107,56,0.18)" stroke-width="1.2" stroke-dasharray="2 13"/>
+          <circle cx="300" cy="118" r="4" fill="#F26B38"/>
+        </g>
+        <g class="ring-spin-rev">
+          <circle cx="300" cy="300" r="254" stroke="rgba(242,107,56,0.13)" stroke-width="1.2" stroke-dasharray="2 17"/>
+          <circle cx="554" cy="300" r="3.2" fill="rgba(242,107,56,0.85)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-glow absolute inset-0 z-0"></div>
+    <div class="hero-vignette absolute inset-0 z-0"></div>
+
+    <div class="relative z-10 w-full max-w-[1100px] mx-auto px-6">
+      <div class="max-w-2xl text-left">
+        <!-- eyebrow -->
+        <div class="hero-eyebrow inline-flex items-center gap-2.5 mb-7">
+          <span class="w-1.5 h-1.5 bg-[#F26B38] pulse-dot rounded-full"></span>
+          <span class="font-mono text-[11px] tracking-[0.32em] text-[#A0A0A0] uppercase">Physics-Governed Industrial OS</span>
+        </div>
+
+        <!-- heading -->
+        <h1 class="hero-statement font-display text-4xl md:text-5xl lg:text-[52px]">
+          <span class="hero-l1 block font-medium hero-muted">The future of industrial intelligence will not be governed by prompts.</span>
+          <span class="hero-l2 block font-bold text-white mt-3">It will be governed by <span class="hero-accent">physics.</span></span>
+        </h1>
+
+        <!-- subtext -->
+        <p class="hero-l3 font-sans text-base md:text-lg text-[#A0A0A0] leading-relaxed max-w-xl mt-7">
+          ENGINPILOT is the operating system that keeps industrial AI predictable, safe, and accountable — every decision validated against physical reality before it executes.
+        </p>
+
+        <!-- CTA -->
+        <div class="hero-l4 flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-9">
+          <a href="#request" data-scroll class="btn-solid font-mono text-xs tracking-widest uppercase px-7 py-3.5 rounded-sm">Request Access <span class="arrow">→</span></a>
+          <a href="#intro" data-scroll class="btn-alpha font-mono text-xs tracking-widest uppercase px-7 py-3.5 rounded-sm">How it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT WE'RE BUILDING ===== -->
+  <section id="intro" class="py-28 md:py-36 border-t border-[#222222] relative">
+    <div class="absolute inset-0 grid-bg opacity-[0.12]"></div>
+    <div class="max-w-[860px] mx-auto px-6 reveal relative z-10">
+      <span class="eyebrow">What we're building</span>
+      <h2 class="font-display font-bold text-3xl md:text-5xl leading-[1.08] mt-5 mb-7">
+        A physics-governed operating system for industrial infrastructure.
+      </h2>
+      <p class="font-sans text-lg md:text-xl text-[#A0A0A0] leading-relaxed max-w-2xl">
+        Every operational decision is checked against physical reality <span class="text-white">before</span> it executes — so industrial AI stays predictable, safe, and accountable in the real world.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== WHY IT MATTERS — three plain pillars ===== -->
+  <section class="py-28 md:py-32 bg-[#0A0A0A] border-t border-b border-[#222222] relative">
+    <div class="max-w-[1000px] mx-auto px-6 relative z-10">
+      <div class="reveal mb-14">
+        <span class="eyebrow">Why it matters</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl leading-tight mt-5">
+          Built to be trusted with safety-critical systems.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="panel p-7 reveal" style="--accent:#F26B38">
+          <div class="accent-bar mb-6"></div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Deterministic</h3>
+          <p class="font-sans text-[15px] text-[#A0A0A0] leading-relaxed">Predictable behavior every time. No undefined or surprising operational states.</p>
+        </div>
+        <div class="panel p-7 reveal" style="--accent:#F26B38; transition-delay:0.08s">
+          <div class="accent-bar mb-6"></div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Safe</h3>
+          <p class="font-sans text-[15px] text-[#A0A0A0] leading-relaxed">Unsafe actions are stopped before they ever reach the physical world.</p>
+        </div>
+        <div class="panel p-7 reveal" style="--accent:#F26B38; transition-delay:0.16s">
+          <div class="accent-bar mb-6"></div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Verifiable</h3>
+          <p class="font-sans text-[15px] text-[#A0A0A0] leading-relaxed">Every decision is traceable and audit-ready, with engineering accountability throughout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT THE COMPANY ===== -->
+  <section class="py-28 md:py-36 border-t border-[#222222] relative">
+    <div class="max-w-[860px] mx-auto px-6 relative z-10">
+      <div class="reveal">
+        <span class="eyebrow">About ENGINPILOT</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl leading-[1.12] mt-5 mb-7">
+          We're building the trust layer for physical infrastructure.
+        </h2>
+        <p class="font-sans text-lg text-[#A0A0A0] leading-relaxed max-w-2xl mb-6">
+          Physical infrastructure already runs on immutable laws. Software hasn't caught up. ENGINPILOT exists to change that — software that respects physical reality, validates execution deterministically, and governs intelligence through engineering truth.
+        </p>
+        <p class="font-sans text-lg text-[#A0A0A0] leading-relaxed max-w-2xl">
+          We're an early-stage team based in Bengaluru, India, building this layer from first principles.
+        </p>
+      </div>
+
+      <!-- leadership — real, human, no codes -->
+      <div class="reveal mt-14 grid sm:grid-cols-2 gap-5">
+        <div class="group flex items-center justify-between gap-4 border border-[#222222] hover:border-[#F26B38]/50 rounded-md bg-[#0C0C0C] p-5 transition-colors">
+          <div class="border-l-2 border-[#F26B38] pl-3.5">
+            <p class="font-display font-bold text-white text-lg leading-tight">Dinesh Vairamani</p>
+            <p class="font-mono text-[11px] tracking-wider text-[#A0A0A0] uppercase mt-1.5">Co-Founder</p>
+          </div>
+          <a href="https://www.linkedin.com/in/dineshvairamani" target="_blank" rel="noopener" class="social-icon shrink-0" aria-label="Dinesh on LinkedIn">
+            <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </div>
+        <div class="group flex items-center justify-between gap-4 border border-[#222222] hover:border-[#F26B38]/50 rounded-md bg-[#0C0C0C] p-5 transition-colors">
+          <div class="border-l-2 border-[#F26B38] pl-3.5">
+            <p class="font-display font-bold text-white text-lg leading-tight">Satish Bommareddy</p>
+            <p class="font-mono text-[11px] tracking-wider text-[#A0A0A0] uppercase mt-1.5">Co-Founder</p>
+          </div>
+          <a href="https://www.linkedin.com/in/satishbommareddy" target="_blank" rel="noopener" class="social-icon shrink-0" aria-label="Satish Bommareddy on LinkedIn">
+            <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GET IN TOUCH — inline form ===== -->
+  <section id="request" class="py-28 md:py-36 bg-[#0A0A0A] border-t border-[#222222] relative overflow-hidden" style="scroll-margin-top:72px">
+    <div class="absolute inset-0 grid-bg opacity-20"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 0%, rgba(242,107,56,0.10), transparent 60%);"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-6 text-center reveal mb-12">
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="font-display font-bold text-3xl md:text-5xl leading-[1.12] mt-5 mb-6">
+        Let's build the next<br class="hidden md:block"> infrastructure layer.
+      </h2>
+      <p class="font-sans text-lg text-[#A0A0A0] leading-relaxed max-w-xl mx-auto">
+        Industrial civilization is becoming software-defined — the next layer must be deterministic, governed, and physically valid. Start the conversation below.
+      </p>
+    </div>
+
+    <div class="relative z-10 max-w-xl mx-auto px-6 reveal">
+      <div class="panel p-7 md:p-9 relative" style="--accent:#F26B38">
+        <span class="panel-label">REQUEST ACCESS</span>
+
+        <form id="alpha-form" class="mt-3 text-left" novalidate>
+          <div class="field-group mb-6">
+            <label class="field-label" for="field-name">Name <span class="req">*</span></label>
+            <input class="field-input" type="text" id="field-name" name="name" placeholder="Your full name" required autocomplete="name">
+          </div>
+
+          <div class="field-group mb-6">
+            <label class="field-label" for="field-email">Email ID <span class="req">*</span></label>
+            <input class="field-input" type="email" id="field-email" name="email" placeholder="you@company.com" required autocomplete="email">
+          </div>
+
+          <div class="field-group mb-7">
+            <label class="field-label" for="field-industry">Core Industries <span class="req">*</span></label>
+            <select class="field-input" id="field-industry" name="industry" required>
+              <option value="" disabled selected hidden>Select your core industry</option>
+              <option value="Data Centres">Data Centres</option>
+              <option value="Manufacturing">Manufacturing</option>
+              <option value="Energy &amp; Power">Energy &amp; Power</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Logistics &amp; Supply Chain">Logistics &amp; Supply Chain</option>
+              <option value="Oil &amp; Gas">Oil &amp; Gas</option>
+              <option value="Mining &amp; Metals">Mining &amp; Metals</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Construction &amp; Infrastructure">Construction &amp; Infrastructure</option>
+            </select>
+          </div>
+
+          <p id="form-error" class="hidden font-mono text-[11px] text-[#E5544B] mb-4 items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E5544B] inline-block"></span>
+            <span id="form-error-text">All fields are required.</span>
+          </p>
+
+          <button type="submit" class="submit-btn">Submit Request <span class="arrow">→</span></button>
+
+          <p class="font-mono text-[9px] text-[#555555] mt-4 leading-relaxed text-center">
+            All fields required · We use your details only to evaluate alpha onboarding.
+          </p>
+        </form>
+
+        <!-- Success state -->
+        <div id="form-success" class="form-success hidden mt-3 text-left">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#F26B38] pulse-dot"></span>
+            <span class="font-mono text-[11px] tracking-widest text-[#F26B38] uppercase">Request Received</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Thanks, <span id="success-name">there</span>.</h3>
+          <p class="font-sans text-sm text-[#A0A0A0] leading-relaxed">
+            Your alpha access request for <span id="success-industry" class="text-[#F26B38]"></span> has been recorded. Our team will reach out at <span id="success-email" class="text-white"></span> with next steps.
+          </p>
+          <button id="reset-form" type="button" class="btn-alpha mt-6 font-mono text-[10px] tracking-wide uppercase px-4 py-2.5 rounded-sm">Submit another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER — social under brand, no investor deck, no social column ===== -->
+  <footer class="border-t border-[#222222] bg-[#050505]">
+    <div class="max-w-[1100px] mx-auto px-6 py-14">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+
+        <!-- Brand + social beneath name -->
+        <div>
+          <a href="#top" data-scroll class="inline-block mb-4" aria-label="ENGINPILOT OS — home"><span class="brand-logo"></span></a>
+          <p class="font-sans text-sm text-[#A0A0A0] max-w-xs leading-relaxed mb-5">
+            Physics-governed intelligence for safety-critical industrial infrastructure.
+          </p>
+          <!-- Social icons directly below the company name -->
+          <div class="flex items-center gap-5">
+            <a href="https://www.linkedin.com/company/enginpilot" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://x.com/ENGINPILOTOS" target="_blank" rel="noopener" class="social-icon" aria-label="X">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3L17.61 20.65z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: CTA -->
+        <div class="md:text-right">
+          <a href="#request" data-scroll class="font-mono text-[11px] tracking-wider text-[#F26B38] hover:underline">Request Alpha Access →</a>
+        </div>
+      </div>
+
+      <div class="border-t border-[#222222] mt-12 pt-6">
+        <p class="font-mono text-[10px] text-[#555555]">© 2026 Enginpilot Intelligence Systems Private Limited · All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Top bar: solid background after leaving the hero
+    const topbar = document.getElementById('topbar');
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.6) topbar.classList.add('scrolled');
+      else topbar.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Smooth-scroll for in-page anchors (works even if scroll-smooth is unsupported)
+    document.querySelectorAll('a[data-scroll]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id && id.startsWith('#')) {
+          const target = document.querySelector(id);
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: id === '#top' ? 'start' : 'start' }); }
+        }
+      });
+    });
+
+    // Reveal-on-scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Alpha intake form — client-side validation + confirmation.
+    // NOTE: static page, no backend. Wire this handler to a form service / email endpoint to actually deliver submissions.
+    (function(){
+      const form = document.getElementById('alpha-form');
+      const errorBox = document.getElementById('form-error');
+      const errorText = document.getElementById('form-error-text');
+      const successBox = document.getElementById('form-success');
+      if(!form) return;
+      const nameEl = document.getElementById('field-name');
+      const emailEl = document.getElementById('field-email');
+      const industryEl = document.getElementById('field-industry');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        errorBox.classList.add('hidden'); errorBox.classList.remove('flex');
+        const name = nameEl.value.trim(), email = emailEl.value.trim(), industry = industryEl.value;
+        if(!name || !email || !industry){
+          errorText.textContent = 'All fields are required. Please complete the form.';
+          errorBox.classList.remove('hidden'); errorBox.classList.add('flex');
+          return;
+        }
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+          errorText.textContent = 'Please enter a valid email address.';
+          errorBox.classList.remove('hidden'); errorBox.classList.add('flex');
+          emailEl.focus();
+          return;
+        }
+        document.getElementById('success-name').textContent = name;
+        document.getElementById('success-email').textContent = email;
+        document.getElementById('success-industry').textContent = industry;
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        if(typeof gtag === 'function'){ gtag('event', 'alpha_request_submit', { industry: industry }); }
+      });
+
+      const resetBtn = document.getElementById('reset-form');
+      if(resetBtn){
+        resetBtn.addEventListener('click', function(){
+          form.reset();
+          successBox.classList.add('hidden');
+          form.classList.remove('hidden');
+          nameEl.focus();
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
